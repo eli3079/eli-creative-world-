@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>♡ ~Eli~ ♡ — My Little Creative World</title>
+<style>
+:root{--pink:#f5c5d9;--pink2:#fff0f6;--gold:#c69a42;--ink:#57434d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fb,#fffdf7);color:var(--ink);font-family:Georgia,serif}
+header{text-align:center;padding:54px 18px 38px;background:linear-gradient(135deg,#ffe5ef,#fff7e6);border-bottom:2px solid #f3d9b2}
+.logo{font-size:clamp(2.5rem,8vw,4.5rem);color:#c47b9a;text-shadow:1px 2px #fff;font-weight:bold}
+.tag{color:#98745b;letter-spacing:2px;font: .85rem Arial,sans-serif}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px;background:#fff9fc;position:sticky;top:0;border-bottom:1px solid #f1dce5;z-index:2}
+nav a{color:#9e6680;text-decoration:none;padding:8px 12px;border-radius:20px;font: .9rem Arial,sans-serif}nav a:hover{background:#ffe5ef}
+main{max-width:960px;margin:auto;padding:28px 18px}
+.hero,.panel{background:#fff;border:1px solid #f0d8e2;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 6px 20px #9a6b7a12}
+h1,h2{color:#bd7895}h1{font-size:2rem;margin-top:0}h2{font-size:1.45rem;border-bottom:1px solid #f4dce6;padding-bottom:8px}
+.intro{text-align:center;padding:32px 22px}.intro p{font-size:1.1rem;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{background:#fff8fb;border:1px solid #f3dce6;border-radius:16px;padding:18px;min-height:110px}
+.tile h3{margin:0 0 8px;color:#b77591}.muted{color:#9a858d;font: .9rem Arial,sans-serif}
+footer{text-align:center;padding:28px;color:#a27c8c}
+button,.btn{border:0;border-radius:22px;background:#d99ab5;color:white;padding:10px 16px;font-weight:bold;cursor:pointer}
+button:hover,.btn:hover{background:#c47b9a}
+#editor{position:fixed;right:14px;bottom:14px;z-index:5}
+#editorPanel{display:none;position:fixed;inset:5% 4%;z-index:6;background:white;border:2px solid #e8bfd0;border-radius:18px;padding:20px;overflow:auto;box-shadow:0 8px 40px #53334455}
+#editorPanel input,#editorPanel textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #e5c7d4;border-radius:9px;font:1rem Arial}
+#editorPanel textarea{min-height:90px} .editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.item-actions{display:flex;gap:8px;margin-top:12px}
+@media(max-width:600px){nav{position:static}.hero,.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♡ ~Eli~ ♡</div>
+ <div class="tag">MY LITTLE CREATIVE WORLD</div>
+</header>
+<nav>
+ <a href="#home">Home</a><a href="#about">Chi sono</a><a href="#stories">Storie</a><a href="#ocs">OC & Personaggi</a><a href="#art">Disegni</a><a href="#news">Novità</a><a href="#tiktok">TikTok</a>
+</nav>
+<main>
+ <section class="hero intro" id="home">
+  <h1 id="welcomeTitle">Welcome to my world!</h1>
+  <p id="welcomeText">Qui si parla di Gacha, OC, disegni e molto altro! Entra, esplora e lasciati ispirare ♡</p>
+  <p class="muted">Un piccolo spazio creativo fatto di storie, personaggi e fantasia ✨</p>
+ </section>
+ <section class="panel" id="about"><h2>🌷 Chi sono</h2><p id="aboutText">Ciao! Questo è il mio piccolo mondo creativo. Qui condivido le cose che mi piace creare: Gacha, personaggi originali, disegni e storie. ♡</p></section>
+ <section class="panel" id="stories"><h2>📖 Storie</h2><div class="grid" id="storiesList"><article class="tile"><h3>Prossimamente...</h3><p>Le mie storie arriveranno qui! ♡</p></article></div></section>
+ <section class="panel" id="ocs"><h2>⭐ OC & Personaggi</h2><div class="grid" id="ocsList"><article class="tile"><h3>Prossimamente...</h3><p>Presto conoscerai i miei personaggi originali!</p></article></div></section>
+ <section class="panel" id="art"><h2>🎨 Disegni & Galleria</h2><div class="grid" id="artList"><article class="tile"><h3>La mia galleria</h3><p>I miei disegni saranno qui. ♡</p></article></div></section>
+ <section class="panel" id="news"><h2>✨ Ultime novità</h2><div class="grid" id="newsList"><article class="tile"><h3>Benvenuti!</h3><p>Il mio piccolo mondo creativo sta prendendo forma!</p></article></div></section>
+ <section class="panel intro" id="tiktok"><h2>💗 Mi trovi anche su TikTok</h2><p>Seguimi per Gacha, storie, trend e altre creazioni!</p><a class="btn" href="https://www.tiktok.com/@eli3079" target="_blank" rel="noopener">Visita il mio TikTok</a></section>
+</main>
+<footer>Fatto con ♡ da ~Eli~</footer>
+<button id="editor" onclick="openEditor()">✏️ Modifica sito</button>
+<div id="editorPanel">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>✏️ Modifica il tuo sito</h2><button onclick="closeEditor()">Chiudi ✕</button></div>
+ <p class="muted">Le modifiche vengono salvate in questo browser. Per mostrarle a tutti sul sito pubblico dovrai poi aggiornare il file su GitHub.</p>
+ <label>Titolo iniziale</label><input id="editTitle">
+ <label>Testo iniziale</label><textarea id="editWelcome"></textarea>
+ <label>Presentazione — Chi sono</label><textarea id="editAbout"></textarea>
+ <h2>Aggiungi contenuti</h2>
+ <label>Sezione</label><select id="itemSection"><option value="stories">Storie</option><option value="ocs">OC & Personaggi</option><option value="art">Disegni</option><option value="news">Novità del canale</option></select>
+ <label>Titolo</label><input id="itemTitle" placeholder="Titolo del contenuto">
+ <label>Descrizione</label><textarea id="itemDesc" placeholder="Scrivi qualcosa..."></textarea>
+ <div class="editor-actions"><button onclick="addItem()">Aggiungi contenuto</button><button onclick="saveTexts()">Salva testi</button><button onclick="resetSite()" style="background:#a98d98">Ripristina sito</button></div>
+ <h2>I tuoi contenuti</h2><div id="manageItems"></div>
+</div>
+<script>
+const defaults={title:"Welcome to my world!",welcome:"Qui si parla di Gacha, OC, disegni e molto altro! Entra, esplora e lasciati ispirare ♡",about:"Ciao! Questo è il mio piccolo mondo creativo. Qui condivido le cose che mi piace creare: Gacha, personaggi originali, disegni e storie. ♡",items:[]};
+let data;try{data=JSON.parse(localStorage.getItem("eliCreativeWorld"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+function persist(){localStorage.setItem("eliCreativeWorld",JSON.stringify(data));render()}
+function render(){
+ document.getElementById("welcomeTitle").textContent=data.title;document.getElementById("welcomeText").textContent=data.welcome;document.getElementById("aboutText").textContent=data.about;
+ ["stories","ocs","art","news"].forEach(section=>{let el=document.getElementById(section+"List");el.innerHTML="";let items=data.items.filter(x=>x.section===section);if(!items.length){let t=document.createElement("article");t.className="tile";let h=document.createElement("h3"),p=document.createElement("p");h.textContent="Prossimamente...";p.textContent=section==="stories"?"Le mie storie arriveranno qui! ♡":section==="ocs"?"Presto conoscerai i miei personaggi originali!":section==="art"?"I miei disegni saranno qui. ♡":"Le prossime novità arriveranno qui!";t.append(h,p);el.append(t)}
+ items.forEach(item=>{let t=document.createElement("article");t.className="tile";let h=document.createElement("h3"),p=document.createElement("p");h.textContent=item.title;p.textContent=item.desc;t.append(h,p);el.append(t)})});
+ renderManager();
+}
+function openEditor(){document.getElementById("editorPanel").style.display="block";document.getElementById("editTitle").value=data.title;document.getElementById("editWelcome").value=data.welcome;document.getElementById("editAbout").value=data.about;renderManager()}
+function closeEditor(){document.getElementById("editorPanel").style.display="none"}
+function saveTexts(){data.title=document.getElementById("editTitle").value;data.welcome=document.getElementById("editWelcome").value;data.about=document.getElementById("editAbout").value;persist();alert("Testi salvati! ♡")}
+function addItem(){let title=document.getElementById("itemTitle").value.trim(),desc=document.getElementById("itemDesc").value.trim();if(!title){alert("Scrivi un titolo!");return}data.items.push({id:Date.now(),section:document.getElementById("itemSection").value,title,desc});document.getElementById("itemTitle").value="";document.getElementById("itemDesc").value="";persist()}
+function removeItem(id){data.items=data.items.filter(x=>x.id!==id);persist()}
+function renderManager(){let box=document.getElementById("manageItems");if(!box)return;box.innerHTML="";data.items.forEach(item=>{let row=document.createElement("div");row.className="tile";let p=document.createElement("p");p.textContent=item.title+" — "+item.desc;let b=document.createElement("button");b.textContent="Elimina";b.style.background="#b58a99";b.onclick=()=>removeItem(item.id);row.append(p,b);box.append(row)})}
+function resetSite(){if(confirm("Vuoi ripristinare il sito e cancellare i contenuti aggiunti in questo browser?")){data=JSON.parse(JSON.stringify(defaults));persist();openEditor()}}
+render();
+</script>
+</body></html>
