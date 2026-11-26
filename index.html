@@ -36,7 +36,7 @@ button:hover,.btn:hover{background:#c47b9a}
  <div class="tag">MY LITTLE CREATIVE WORLD</div>
 </header>
 <nav>
- <a href="#home">Home</a><a href="#about">Chi sono</a><a href="#stories">Storie</a><a href="#ocs">OC & Personaggi</a><a href="#art">Disegni</a><a href="#news">Novità</a><a href="#tiktok">TikTok</a>
+ <a href="#home">Home</a><a href="#about">Chi sono</a><a href="#stories">Storie</a><a href="#ocs">OC & Personaggi</a><a href="#art">Disegni</a><a href="#media">Foto & Video</a><a href="#news">Novità</a><a href="#tiktok">TikTok</a>
 </nav>
 <main>
  <section class="hero intro" id="home">
@@ -48,6 +48,7 @@ button:hover,.btn:hover{background:#c47b9a}
  <section class="panel" id="stories"><h2>📖 Storie</h2><div class="grid" id="storiesList"><article class="tile"><h3>Prossimamente...</h3><p>Le mie storie arriveranno qui! ♡</p></article></div></section>
  <section class="panel" id="ocs"><h2>⭐ OC & Personaggi</h2><div class="grid" id="ocsList"><article class="tile"><h3>Prossimamente...</h3><p>Presto conoscerai i miei personaggi originali!</p></article></div></section>
  <section class="panel" id="art"><h2>🎨 Disegni & Galleria</h2><div class="grid" id="artList"><article class="tile"><h3>La mia galleria</h3><p>I miei disegni saranno qui. ♡</p></article></div></section>
+ <section class="panel" id="media"><h2>📸 Foto & Video</h2><p class="muted">La mia galleria multimediale ♡</p><div class="grid" id="mediaList"><article class="tile"><h3>Prossimamente...</h3><p>Le mie foto e i miei video arriveranno qui!</p></article></div></section>
  <section class="panel" id="news"><h2>✨ Ultime novità</h2><div class="grid" id="newsList"><article class="tile"><h3>Benvenuti!</h3><p>Il mio piccolo mondo creativo sta prendendo forma!</p></article></div></section>
  <section class="panel intro" id="tiktok"><h2>💗 Mi trovi anche su TikTok</h2><p>Seguimi per Gacha, storie, trend e altre creazioni!</p><a class="btn" href="https://www.tiktok.com/@eli3079" target="_blank" rel="noopener">Visita il mio TikTok</a></section>
 </main>
@@ -64,24 +65,43 @@ button:hover,.btn:hover{background:#c47b9a}
  <label>Titolo</label><input id="itemTitle" placeholder="Titolo del contenuto">
  <label>Descrizione</label><textarea id="itemDesc" placeholder="Scrivi qualcosa..."></textarea>
  <div class="editor-actions"><button onclick="addItem()">Aggiungi contenuto</button><button onclick="saveTexts()">Salva testi</button><button onclick="resetSite()" style="background:#a98d98">Ripristina sito</button></div>
- <h2>I tuoi contenuti</h2><div id="manageItems"></div>
+ <h2>📷 Aggiungi una foto o un video</h2>
+ <label>File dal telefono</label><input id="mediaFile" type="file" accept="image/*,video/*">
+ <label>Titolo</label><input id="mediaTitle" placeholder="Es. Il mio nuovo disegno">
+ <label>Descrizione</label><textarea id="mediaDesc" placeholder="Scrivi qualcosa..."></textarea>
+ <div class="editor-actions"><button onclick="addMedia()">Aggiungi alla galleria</button></div>
+ <p class="muted">I media aggiunti qui vengono salvati solo in questo browser. Per renderli visibili a tutti dovrai caricare anche i file su GitHub.</p>
+ <h2>I tuoi contenuti</h2><div id="manageItems"></div><h2>I tuoi media</h2><div id="manageMedia"></div>
 </div>
 <script>
-const defaults={title:"Welcome to my world!",welcome:"Qui si parla di Gacha, OC, disegni e molto altro! Entra, esplora e lasciati ispirare ♡",about:"Ciao! Questo è il mio piccolo mondo creativo. Qui condivido le cose che mi piace creare: Gacha, personaggi originali, disegni e storie. ♡",items:[]};
+const defaults={title:"Welcome to my world!",welcome:"Qui si parla di Gacha, OC, disegni e molto altro! Entra, esplora e lasciati ispirare ♡",about:"Ciao! Questo è il mio piccolo mondo creativo. Qui condivido le cose che mi piace creare: Gacha, personaggi originali, disegni e storie. ♡",items:[],media:[]};
 let data;try{data=JSON.parse(localStorage.getItem("eliCreativeWorld"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
 function persist(){localStorage.setItem("eliCreativeWorld",JSON.stringify(data));render()}
 function render(){
  document.getElementById("welcomeTitle").textContent=data.title;document.getElementById("welcomeText").textContent=data.welcome;document.getElementById("aboutText").textContent=data.about;
  ["stories","ocs","art","news"].forEach(section=>{let el=document.getElementById(section+"List");el.innerHTML="";let items=data.items.filter(x=>x.section===section);if(!items.length){let t=document.createElement("article");t.className="tile";let h=document.createElement("h3"),p=document.createElement("p");h.textContent="Prossimamente...";p.textContent=section==="stories"?"Le mie storie arriveranno qui! ♡":section==="ocs"?"Presto conoscerai i miei personaggi originali!":section==="art"?"I miei disegni saranno qui. ♡":"Le prossime novità arriveranno qui!";t.append(h,p);el.append(t)}
  items.forEach(item=>{let t=document.createElement("article");t.className="tile";let h=document.createElement("h3"),p=document.createElement("p");h.textContent=item.title;p.textContent=item.desc;t.append(h,p);el.append(t)})});
- renderManager();
+ renderMedia();renderManager();
 }
+function renderMedia(){
+ const el=document.getElementById("mediaList");el.innerHTML="";
+ if(!data.media || !data.media.length){let t=document.createElement("article");t.className="tile";t.innerHTML="<h3>Prossimamente...</h3><p>Le mie foto e i miei video arriveranno qui!</p>";el.append(t);return}
+ data.media.forEach(m=>{let t=document.createElement("article");t.className="tile";let h=document.createElement("h3");h.textContent=m.title||"Senza titolo";let d=document.createElement("p");d.textContent=m.desc||"";t.append(h);if(m.kind==="image"){let img=document.createElement("img");img.src=m.url;img.alt=m.title||"Foto";img.style.cssText="width:100%;border-radius:12px;max-height:360px;object-fit:contain";t.append(img)}else{let v=document.createElement("video");v.src=m.url;v.controls=true;v.playsInline=true;v.style.cssText="width:100%;border-radius:12px;max-height:360px";t.append(v)}t.append(d);el.append(t)})
+}
+function addMedia(){
+ const file=document.getElementById("mediaFile").files[0];if(!file){alert("Scegli prima una foto o un video!");return}
+ if(file.size>4*1024*1024){alert("Questo file supera 4 MB. Per ora scegli un file più piccolo; per video grandi useremo il caricamento diretto su GitHub.");return}
+ const reader=new FileReader();reader.onload=()=>{if(!data.media)data.media=[];data.media.push({id:Date.now(),title:document.getElementById("mediaTitle").value.trim()||file.name,desc:document.getElementById("mediaDesc").value.trim(),kind:file.type.startsWith("video/")?"video":"image",url:reader.result});try{persist();document.getElementById("mediaFile").value="";document.getElementById("mediaTitle").value="";document.getElementById("mediaDesc").value="";alert("Aggiunto alla galleria di questo browser! ♡")}catch(e){alert("Lo spazio del browser non è sufficiente. Per pubblicare questo file useremo il caricamento su GitHub.")}};reader.readAsDataURL(file)
+}
+function removeMedia(id){data.media=data.media.filter(x=>x.id!==id);persist()}
 function openEditor(){document.getElementById("editorPanel").style.display="block";document.getElementById("editTitle").value=data.title;document.getElementById("editWelcome").value=data.welcome;document.getElementById("editAbout").value=data.about;renderManager()}
 function closeEditor(){document.getElementById("editorPanel").style.display="none"}
 function saveTexts(){data.title=document.getElementById("editTitle").value;data.welcome=document.getElementById("editWelcome").value;data.about=document.getElementById("editAbout").value;persist();alert("Testi salvati! ♡")}
 function addItem(){let title=document.getElementById("itemTitle").value.trim(),desc=document.getElementById("itemDesc").value.trim();if(!title){alert("Scrivi un titolo!");return}data.items.push({id:Date.now(),section:document.getElementById("itemSection").value,title,desc});document.getElementById("itemTitle").value="";document.getElementById("itemDesc").value="";persist()}
 function removeItem(id){data.items=data.items.filter(x=>x.id!==id);persist()}
-function renderManager(){let box=document.getElementById("manageItems");if(!box)return;box.innerHTML="";data.items.forEach(item=>{let row=document.createElement("div");row.className="tile";let p=document.createElement("p");p.textContent=item.title+" — "+item.desc;let b=document.createElement("button");b.textContent="Elimina";b.style.background="#b58a99";b.onclick=()=>removeItem(item.id);row.append(p,b);box.append(row)})}
+function renderManager(){let box=document.getElementById("manageItems");if(!box)return;box.innerHTML="";data.items.forEach(item=>{let row=document.createElement("div");row.className="tile";let p=document.createElement("p");p.textContent=item.title+" — "+item.desc;let b=document.createElement("button");b.textContent="Elimina";b.style.background="#b58a99";b.onclick=()=>removeItem(item.id);row.append(p,b);box.append(row)});
+ let mb=document.getElementById("manageMedia");if(mb){mb.innerHTML="";(data.media||[]).forEach(m=>{let row=document.createElement("div");row.className="tile";let p=document.createElement("p");p.textContent=(m.kind==="video"?"🎬 ":"🖼️ ")+m.title;let b=document.createElement("button");b.textContent="Elimina";b.style.background="#b58a99";b.onclick=()=>removeMedia(m.id);row.append(p,b);mb.append(row)})}
+}
 function resetSite(){if(confirm("Vuoi ripristinare il sito e cancellare i contenuti aggiunti in questo browser?")){data=JSON.parse(JSON.stringify(defaults));persist();openEditor()}}
 render();
 </script>
